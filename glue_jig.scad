@@ -1,28 +1,27 @@
+// Written by Anders Lauritsen <ducklord@gmail.com>
+
 /*[ size properties ]*/
 
 // The material thickness, that the jig should hold. Would recomend an extra ~0.2mm clearance from actual material thickness
-material_thickness = 3.2; // [ 1.0 : 20.0 ]
+material_thickness = 3.2;
 
-// The height of the wall
-wall_height = 5; // [ 1.0 : 20.0 ]
+// The height of the walls holding your plates.
+wall_height = 6;
 
-// Wall thickness
-wall_thickness = 2.0; // [ 1.0 : 5.0 ]
+// The width that is supported.
+width = 16.0;
 
-// The width
-width = 15.0; // [ 10.0 : 100.0 ]
+// The thickness of the Walls.
+wall_thickness = 2.0;
 
-// Overlap
-overlap = 1; // [ 0 : 4 ]
+// Thickness of the seperation layer.
+seperator_layer = 4;
 
 // Two sided
-two_sided = true; // [ true, false ]
+two_sided = true;
 
-// Seperator layer
-seperator_layer = 3;
-
-$fn = 100;
-
+// How much overlap between the two holder, gives a bit of strenth.
+overlap = 0.5;
 
 module createSide(height) {
     translate([0, -overlap, 0]) {
@@ -69,15 +68,7 @@ module createBlock() {
     }
 }
 
-createBlock();
+rotate(-90, [1, 0, 0])
+    rotate(-45, [0, 0, 1])
+        createBlock();
     
-// Written by Anders Lauritsen <ducklord@gmail.com>
-//
-// To the extent possible under law, the author(s) have dedicated all
-// copyright and related and neighboring rights to this software to the
-// public domain worldwide. This software is distributed without any
-// warranty.
-//
-// You should have received a copy of the CC0 Public Domain
-// Dedication along with this software.
-// If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.

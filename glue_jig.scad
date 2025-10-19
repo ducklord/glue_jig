@@ -49,22 +49,22 @@ module createBlock() {
                     cube([width - overlap, width - overlap, seperator_layer]);
         }
         polyhedron(
-               points=[
-                   [ix,-ix,0],
-                   [-width + overlap,-ix,0],
-                   [ix,width-overlap,0],
-                   [ix,-ix,height],
-                   [-width + overlap, -ix, height],
-                   [ix,width-overlap,height]
-               ],
-               faces=[
-                   [0,1,2,3],
-                   [2,1,4,5],
-                   [0,3,5,4],
-                   [0,4,1],
-                   [3,2,5]
-               ]
-           );
+            points=[
+                [ix, -ix, 0],
+                [-width + overlap, -ix, 0],
+                [ix, width-overlap, 0],
+                [ix, -ix, height],
+                [-width + overlap, -ix, height],
+                [ix, width - overlap, height]
+            ],
+            faces=[
+                [0, 1, 2, 3],
+                [2, 1, 4, 5],
+                [0, 3, 5, 4],
+                [0, 4, 1],
+                [3, 2, 5]
+            ]
+        );
     }
 }
 

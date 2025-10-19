@@ -23,11 +23,37 @@ two_sided = true;
 // How much overlap between the two holder, gives a bit of strenth.
 overlap = 0.5;
 
+/*[ tabs ]*/
+
+// Enables tabs that should compensate for printing inaccuracies. But can leave marks so use at own risk.
+tabs_enabled = true;
+
+// The number of tabs on each side of the holder.
+tabs_count = 4;
+
+// The radius of each tab, be sure to tweak this with accordance to the material_thickness parameter.
+tabs_radius = 0.05;
+
+$fn=10;
+
+module createTabs(height) {
+    if (tabs_enabled) {
+        for (i = [ 1 : 1 : tabs_count ])
+            translate([0, (width / (tabs_count + 2)) * i, height / 2])
+                cylinder(h = height, r = tabs_radius, center = true);
+    }
+}
+
+
 module createSide(height) {
     translate([0, -overlap, 0]) {
         cube([wall_thickness, width, height]);
+        translate([wall_thickness, 0, 0])
+            createTabs(height);
         translate([wall_thickness, 0, wall_height])
             cube([material_thickness, width, seperator_layer]);
+        translate([material_thickness + wall_thickness, 0, 0])
+            createTabs(height);
         translate([material_thickness + wall_thickness, 0, 0])
             cube([wall_thickness, width, height]);
     }

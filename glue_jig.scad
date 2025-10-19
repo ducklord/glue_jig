@@ -2,8 +2,8 @@
 
 /*[ size properties ]*/
 
-// The material thickness, that the jig should hold. Would recomend an extra ~0.1mm clearance from actual material thickness
-material_thickness = 3.1;
+// The material thickness, that the jig should hold.
+material_thickness = 3.0;
 
 // The height of the walls holding your plates.
 wall_height = 6;

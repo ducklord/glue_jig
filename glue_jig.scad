@@ -47,7 +47,7 @@ module createBlock() {
             rotate(90, [0, 0, 1])
                 translate([0, 0, wall_height])
                     cube([width - overlap, width - overlap, seperator_layer]);
-        }
+        };
         polyhedron(
             points=[
                 [ix, -ix, 0],
@@ -58,11 +58,11 @@ module createBlock() {
                 [ix, width - overlap, height]
             ],
             faces=[
-                [0, 1, 2, 3],
-                [2, 1, 4, 5],
-                [0, 3, 5, 4],
-                [0, 4, 1],
-                [3, 2, 5]
+                [0, 1, 4, 3],
+                [0, 3, 5, 2],
+                [2, 5, 4, 1],
+                [2, 1, 0],
+                [3, 4, 5]
             ]
         );
     }
